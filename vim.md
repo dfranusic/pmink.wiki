@@ -55,6 +55,33 @@ let g:netrw_liststyle=0
 "pathogen
 execute pathogen#infect()
 
+"+---------+
+"| windows |
+"+---------+
+function! WinMove(key)
+  let t:curwin = winnr()
+  exec "wincmd ".a:key
+  if (t:curwin == winnr()) "we havent moved
+    if (match(a:key,'[jk]')) "were we going up/down
+      wincmd v
+    else
+      wincmd s
+    endif
+    exec "wincmd ".a:key
+  endif
+endfunction
+map <leader>h :call WinMove('h')<cr>
+map <leader>k :call WinMove('k')<cr>
+map <leader>l :call WinMove('l')<cr>
+map <leader>j :call WinMove('j')<cr>
+map <leader>wc :wincmd q<cr>
+map <leader>wr <C-W>r
+nmap <leader><left>  :3wincmd <<cr>
+nmap <leader><right> :3wincmd ><cr>
+nmap <leader><up>    :3wincmd +<cr>
+nmap <leader><down>  :3wincmd -<cr>
+
+
 "+-----------+
 "| shortcuts |
 "+-----------+
@@ -140,6 +167,20 @@ Close buffer                                                    - \q
 New empty buffer                                                - :enew
 New empty buffer (horiz split window)                           - :new
 New empty buffer (vert split window)                            - :vnew
+
++---------+
+| Windows |
++---------+
+Window to the right (move to or create)                         - \l 
+Window to the left (move to or create)                          - \h 
+Window above (move to or create)                                - \k 
+Window below (move to or create)                                - \j 
+Window close                                                    - \wc
+Window rotate                                                   - \wr
+Window resize left                                              - \<left arrow>
+Window resize right                                             - \<right arrow>
+Window resize up                                                - \<up arrow>
+Window resize down                                              - \<down arrow>
 
 
 +-------+
